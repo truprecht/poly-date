@@ -1,0 +1,3 @@
+Options -MultiViews
+RewriteEngine On
+RewriteRule ^(antworten|vorschlaege)$ index.php [END]

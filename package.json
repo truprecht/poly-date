@@ -1,0 +1,21 @@
+{
+  "name": "poly-date",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/build-slugs.mjs",
+    "build:php": "vite build --outDir dist-php && node scripts/build-php.mjs",
+    "start:php": "php -S 127.0.0.1:8080 -t dist-php php/router.php"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "svelte": "^5.20.0",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "raw-body": "^4.0.0",
+    "sirv": "^3.0.2"
+  }
+}

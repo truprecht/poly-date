@@ -1,0 +1,21 @@
+# Abhängigkeiten & Build
+node_modules/
+dist/
+
+# Lokale Umgebungsdateien
+*.local
+.env
+.env.*
+
+# Logs & Debug
+*.log
+pnpm-debug.log*
+
+# Editor & OS
+.DS_Store
+.idea/
+.vscode/
+
+/data/
+dist-php/
+/love.polylux.network.zip

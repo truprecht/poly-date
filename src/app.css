@@ -1,0 +1,202 @@
+/**
+ * Farbthema „Polylux Pop": Off-White mit rosa Unterton, schwarze Schrift, kräftiger Magenta-Akzent.
+ * Alles zentral hier (Farben, Schrift, Radien) – Komponenten lesen nur Variablen.
+ */
+:root {
+  --bg-1: rgb(236 236 236);
+  --ink: #141414;
+  --ink-soft: #5d4a55;
+  --paper: #ffffff;
+  --paper-soft: #f7edf3;
+  --accent: #ee3186;
+  --accent-2: #77124a;
+  --on-bg: #141414;
+  --on-bg-soft: rgba(20, 20, 20, 0.55);
+  --line: #e6c9d8;
+  --shadow-card: 0 14px 40px -18px rgba(20, 20, 20, 0.3);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --font: 'Bitter', Georgia, 'Times New Roman', serif;
+  --font-title: 'Lulo Clean One', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * Bitter, selbst gehostet (Variable-Font 100–900, latin; Quelle: Google Fonts, OFL)
+ * – Basisschrift (Serif) für alles, was kein Titel ist: Fragen, Buttons, Karten …
+ * Lulo Clean One (400/700, latin; Quelle: polylux.network)
+ * – nur für den Titel „POLY DATE".
+ */
+@font-face {
+  font-family: 'Bitter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/bitter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lulo Clean One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lulo-clean-one.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lulo Clean One';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/lulo-clean-one-bold.woff2') format('woff2');
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  /* Klebende Topbar oben / fixe Quiz-Actionbar unten: Fokus- und Scroll-Animationen bleiben sichtbar */
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 6.5rem;
+}
+
+body {
+  font-family: var(--font);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg-1);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+p {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 1.3rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+/*
+ * Geteilte Quiz-Elemente: Alle Fragen-Komponenten (src/questions/*.svelte)
+ * nutzen diese globalen Klassen statt sie lokal zu duplizieren.
+ */
+.spacer {
+  height: 2.9rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chip {
+  border: 2px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+}
+.chip:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+}
+.chip.active {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.slider-wrap {
+  padding: 0.4rem 0.2rem 0;
+}
+.slider-wrap input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.labels {
+  position: relative;
+  height: 2.2em;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+.marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  animation: marker-in 0.18s ease;
+}
+@keyframes marker-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.readout {
+  text-align: center;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgba(0, 0, 0, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}
